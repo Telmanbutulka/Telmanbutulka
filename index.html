@@ -1,59 +1,78 @@
-<!DOCTYPE html><html lang="az"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><title>PUTULKA</title><style>
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 50% 0%,#1b2350 0%,#0a0e28 55%,#05071a 100%);font-family:Arial;color:#fff;overflow:hidden}
-.top{height:48px;display:flex;align-items:center;justify-content:space-between;padding:0 10px}
-.vip{background:linear-gradient(90deg,#ff9ec6,#ffd166,#7ee8ff);color:#000;padding:7px 16px;border-radius:20px;font-weight:900;font-size:14px}
-.top .ic{width:38px;height:38px;background:#ffffff14;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:18px;border:1px solid #ffffff22}
-.table{position:relative;width:94%;height:58vh;margin:8px auto 0;background:radial-gradient(circle at 50% 40%,#e8a95c,#c67c2e 55%,#8a4a12);border-radius:50%;border:8px solid #3a1c05;box-shadow:0 0 0 4px #1a2340,0 20px 40px #000;overflow:hidden}
-.seat{position:absolute;width:54px;height:54px;border-radius:50%;border:3px solid #4cc9ff;background:#222;display:flex;align-items:center;justify-content:center;font-size:22px;transform:translate(-50%,-50%);box-shadow:0 0 0 3px #0a0e28,0 0 12px #4cc9ff88;z-index:3}
-.seat i{position:absolute;top:56px;left:50%;transform:translateX(-50%);font-style:normal;font-size:11px;background:#000a;padding:2px 6px;border-radius:10px;white-space:nowrap}
-.seat.me{border-color:#ffe600;box-shadow:0 0 0 3px #ffe600,0 0 18px #ffe600}
-#bottle{position:absolute;left:50%;top:50%;font-size:85px;transform:translate(-50%,-50%);z-index:2;transition:transform 2.5s cubic-bezier(.1,.8,.2,1);filter:drop-shadow(0 8px 8px #0008)}
-#centerTxt{position:absolute;left:50%;top:14%;transform:translateX(-50%);background:#000a;padding:6px 12px;border-radius:20px;font-size:13px;white-space:nowrap;z-index:4}
-#spinBtn{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);background:#ff2d55;border:0;color:#fff;padding:12px 28px;border-radius:30px;font-size:18px;font-weight:bold;z-index:5;box-shadow:0 4px 0 #a00}
-.chat{height:calc(42vh - 56px);background:#0f1430;color:#fff;display:flex;flex-direction:column;border-top:1px solid #ffffff15}
-#msgs{flex:1;overflow:auto;padding:8px;font-size:14px}
-.msg{margin:4px 0}.msg b{color:#ff5b8a}
-.bar{display:flex;padding:6px;gap:6px;background:#0f1430}
-.bar input{flex:1;padding:10px;border:1px solid #ffffff22;border-radius:20px;outline:none;background:#1a2340;color:#fff}
-.bar button{background:#ff2d55;color:#fff;border:0;padding:10px 14px;border-radius:20px}
-.gifts{display:flex;gap:8px;padding:6px 8px;overflow:auto;background:#0f1430;border-top:1px solid #ffffff12}
-.gifts button{font-size:22px;background:#1a2340;border:1px solid #ffffff22;border-radius:12px;padding:6px 10px}
+<!DOCTYPE html><html lang="az"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><title>putulka.com/game</title><style>
+*{box-sizing:border-box}body{margin:0;font-family:Arial;background:#000;overflow-x:hidden}
+.topbar{height:54px;background:#3b1f0a;background:linear-gradient(#6b3a12,#4a2508);display:flex;align-items:center;gap:6px;padding:0 6px;position:relative;z-index:10}
+.heart{font-size:28px;filter:drop-shadow(0 0 6px #ff0000)}
+.hnum{color:#fff;font-weight:900;font-size:16px;margin-left:-4px}
+.pill{background:#fff;border-radius:20px;padding:3px 8px;font-size:11px;font-weight:bold;color:#333;text-align:center;line-height:1.1;min-width:52px}
+.pill small{display:block;font-size:9px;color:#888}
+.topbtn{width:36px;height:36px;background:#ffffff22;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:18px;color:#fff;border:1px solid #ffffff44;flex-shrink:0}
+.topbtn.orange{background:#f59e0b}
+.tableArea{position:relative;height:58vh;background:linear-gradient(#d89a4e,#c67f2e,#a35f18);background-image:repeating-linear-gradient(90deg,#c98a3a 0 60px,#d99c4f 60px 120px);overflow:hidden}
+.snow{position:absolute;font-size:16px;color:#fff;opacity:.8}
+#bottle{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:5;text-align:center;transition:transform 2.5s cubic-bezier(.1,.8,.2,1)}
+#bottle .b{font-size:105px;filter:drop-shadow(0 10px 10px #0006);display:block}
+#bottle .vipTag{background:#000;color:#ffd700;padding:2px 8px;border-radius:8px;font-weight:900;font-size:13px;display:inline-block;margin-top:-18px;border:1px solid #ffd700}
+.waitTxt{position:absolute;left:50%;top:50%;transform:translate(-50%,-70%);z-index:6;color:#fff;font-weight:bold;font-size:19px;text-align:center;text-shadow:0 2px 6px #000;width:90%;line-height:1.3}
+.seat{position:absolute;width:72px;height:72px;border-radius:10px;overflow:hidden;border:3px solid #fff;box-shadow:0 4px 10px #0008;z-index:4;background:#333}
+.seat img{width:100%;height:100%;object-fit:cover}
+.seat.me{border-color:#ffe600}
+.seat .nm{position:absolute;bottom:0;left:0;right:0;background:#000a;color:#fff;font-size:10px;text-align:center;padding:2px}
+.bottom{background:linear-gradient(#dbeafe,#e0f2fe);height:calc(42vh - 54px);position:relative;display:flex;flex-direction:column}
+.musicSide{position:absolute;right:8px;top:8px;display:flex;flex-direction:column;gap:8px;z-index:5}
+.musicSide button{width:56px;height:56px;border-radius:50%;border:0;background:#fff;font-size:26px;box-shadow:0 2px 8px #0003}
+.hiBtn{position:absolute;left:50%;top:52%;transform:translateX(-50%);background:#374151;color:#fff;padding:10px 20px;border-radius:12px;font-size:17px;border:0;white-space:nowrap;box-shadow:0 3px 10px #0004}
+.msgRow{position:absolute;left:8px;bottom:58px;display:flex;gap:8px;align-items:flex-start;z-index:5}
+.msgRow .av{width:52px;height:52px;border-radius:8px;overflow:hidden;border:2px solid #fff;flex-shrink:0}
+.msgRow .av img{width:100%;height:100%;object-fit:cover}
+.bubble{background:#fff;border-radius:12px;padding:8px 10px;max-width:230px;box-shadow:0 2px 8px #0002;font-size:14px;color:#333}
+.bubble b{color:#f59e0b}
+.chatBar{position:absolute;left:0;right:0;bottom:0;background:#fff;display:flex;align-items:center;gap:8px;padding:8px;border-top:1px solid #eee}
+.chatBar input{flex:1;border:0;outline:none;font-size:17px;padding:10px 4px}
+.chatBar .sm{font-size:28px;color:#999}
+.chatBar .send{width:46px;height:46px;border-radius:50%;background:#f59e0b;color:#fff;border:0;font-size:22px}
+#spinBtn{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);background:#ff2d55;color:#fff;border:0;padding:12px 26px;border-radius:30px;font-weight:bold;font-size:17px;z-index:10;box-shadow:0 4px 0 #a00}
 #popup{position:fixed;inset:0;background:#000a;display:none;align-items:center;justify-content:center;z-index:99}
-.pop{background:#1a2340;color:#fff;width:86%;max-width:340px;border-radius:20px;padding:18px;text-align:center;border:1px solid #ffffff22}
+.pop{background:#fff;color:#222;width:86%;max-width:340px;border-radius:20px;padding:18px;text-align:center}
 .pop button{border:0;padding:12px;border-radius:12px;font-weight:bold;margin:4px;width:45%;font-size:16px}
-.ok{background:#22c55e;color:#fff}.no{background:#333}
-#join{position:fixed;inset:0;background:radial-gradient(circle at 50% 0%,#1b2350,#05071a);display:flex;align-items:center;justify-content:center;z-index:100}
-.jbox{background:#12183a;color:#fff;width:88%;max-width:340px;border-radius:20px;padding:20px;text-align:center;border:1px solid #ffffff1a}
-.jbox input{width:100%;padding:12px;margin:8px 0;border:1px solid #ffffff22;border-radius:12px;font-size:16px;background:#0a0e28;color:#fff}
-.jbox button{width:100%;padding:13px;background:#ff2d55;color:#fff;border:0;border-radius:12px;font-size:18px;font-weight:bold}
-.emojiRow{display:flex;justify-content:center;gap:6px;font-size:26px;flex-wrap:wrap}.emojiRow span{cursor:pointer;border:2px solid transparent;padding:4px;border-radius:10px}.emojiRow span.sel{border-color:#ff2d55;background:#ff2d5522}
-.profile{margin:10px;background:#12183a;border-radius:16px;padding:12px;display:flex;gap:12px;align-items:center;border:1px solid #ffffff15}
-.profile .av{width:60px;height:60px;border-radius:50%;background:#333;display:flex;align-items:center;justify-content:center;font-size:30px;border:3px solid #4cc9ff}
-.stats{display:flex;gap:8px;margin:0 10px}.stats div{flex:1;background:#12183a;border-radius:12px;padding:10px;text-align:center;border:1px solid #ffffff12}.stats b{font-size:18px;color:#7ee8ff}
+.ok{background:#22c55e;color:#fff}.no{background:#eee}
+#join{position:fixed;inset:0;background:#1a0f05;display:flex;align-items:center;justify-content:center;z-index:100}
+.jbox{background:#fff;color:#222;width:88%;max-width:340px;border-radius:20px;padding:20px;text-align:center}
+.jbox input{width:100%;padding:12px;margin:8px 0;border:1px solid #ddd;border-radius:12px;font-size:16px}
+.jbox button{width:100%;padding:13px;background:#f59e0b;color:#fff;border:0;border-radius:12px;font-size:18px;font-weight:bold}
+.emojiRow{display:flex;justify-content:center;gap:6px;font-size:26px;flex-wrap:wrap}.emojiRow span{cursor:pointer;border:2px solid transparent;padding:4px;border-radius:10px}.emojiRow span.sel{border-color:#f59e0b;background:#fff7ed}
+audio{width:100%}
 </style></head><body>
-<div class="top"><span class="vip">👑 VIP</span><span class="ic">🛒</span><span class="ic">🔍</span><span class="ic">🎧</span><span class="ic">🔔</span><span class="ic">🎨</span></div>
-<div class="profile"><div class="av" id="myAv">😀</div><div><b id="myNameShow">Qonaq</b><div style="font-size:12px;color:#ffb700">🪪 ID <span id="myIdShow">1689</span> • <span style="color:#4cc9ff">Təsdiq al</span></div><div style="font-size:12px;color:#aaa;margin-top:4px">✏️ Status yaz...</div></div></div>
-<div class="stats"><div>🤍<br><b>1.2k</b><br><small>Ürək</small></div><div>💎<br><b>57</b><br><small>Kristal</small></div><div>👥<br><b id="count">1</b><br><small>Dostlar</small></div></div>
-<div class="table" id="table"><div id="centerTxt">Butulkanı fırlatmaq üçün FIRLAT-a bas</div><div id="bottle">🍾</div><button id="spinBtn" onclick="spin()">🎡 FIRLAT</button></div>
-<div class="chat"><div id="msgs"></div>
-<div class="gifts"><button onclick="gift('💋 Öpücük')">💋</button><button onclick="gift('🌹 Gül')">🌹</button><button onclick="gift('🧸 Oyuncaq')">🧸</button><button onclick="gift('🍫 Şokolad')">🍫</button><button onclick="gift('💎 Brilliant')">💎</button><button onclick="gift('🔥 Od')">🔥</button><button onclick="gift('👑 Tac')">👑</button></div>
-<div class="bar"><input id="inp" placeholder="Mesaj yaz..."><button onclick="send()">Göndər</button></div></div>
+<div class="topbar"><span class="heart">❤️</span><span class="hnum">2650</span><span class="pill">⭐<br><small>11 gün</small></span><span class="topbtn">🎡</span><span class="pill">#4<br><small>6 saat</small></span><span class="topbtn">☰</span><span class="topbtn">⚙️</span><span class="topbtn">↩️</span><span class="pill">Masa<br><small>👥</small></span><span class="topbtn orange">🔄</span></div>
+<div class="tableArea" id="tableArea"><span class="snow" style="left:5%;top:5%">❄️</span><span class="snow" style="left:90%;top:10%">❄️</span><span class="snow" style="left:2%;top:90%">❄️</span><span class="snow" style="right:2%;bottom:5%">❄️</span>
+<div class="waitTxt" id="waitTxt">Oyuna başlamaq üçün<br>qızları gözləyirik</div>
+<div id="bottle"><span class="b">🍾</span><span class="vipTag">VIP</span></div>
+<div class="seat" style="right:12px;bottom:28px"><img src="https://images.unsplash.com/photo-1555215695-3004980ad54e?w=200&q=80"><div class="nm">Sən</div></div>
+<button id="spinBtn" onclick="spin()">🎡 FIRLAT</button>
+</div>
+<div class="bottom">
+<div class="musicSide"><button onclick="document.getElementById('fileMusic').click()">🎬🎵</button><button onclick="toggleMusic()">🎵</button></div>
+<button class="hiBtn" onclick="sayHi()">Hər kəslə salamlaşın</button>
+<div class="msgRow" id="msgRow"><div class="av"><img src="https://images.unsplash.com/photo-1555215695-3004980ad54e?w=200&q=80"></div><div class="bubble"><b>👑 ⭐ 2 <span style="color:#2563eb">0</span></b> <span id="lastMsg">Salam 👋</span><div style="font-size:11px;color:#999">Tərcüməni göstər</div></div></div>
+<div style="padding:8px"><input type="file" id="fileMusic" accept="audio/*" style="display:none"><input id="ytLink" placeholder="YouTube linki yapışdır..." style="width:100%;padding:10px;border-radius:20px;border:1px solid #ddd"><button onclick="playYT()" style="width:100%;margin-top:6px;padding:10px;background:#f59e0b;color:#fff;border:0;border-radius:20px;font-weight:bold">▶️ Mahnını Qoş</button><audio id="audio" controls style="display:none"></audio><div id="ytBox"></div></div>
+<div class="chatBar"><input id="inp" placeholder="Mesajı bura yaz"><span class="sm">😊</span><button class="send" onclick="send()">➤</button></div>
+</div>
 <div id="popup"><div class="pop"><div style="font-size:50px">💋</div><h2 id="popTitle">Butulka düşdü!</h2><p id="popText"></p><button class="ok" onclick="accept()">😘 Öp</button><button class="no" onclick="decline()">İmtina</button></div></div>
 <div id="join"><div class="jbox"><h2>🍾 PUTULKA</h2><p>Adını yaz, otaq kodu yaz</p><input id="nameInp" placeholder="Adın..." maxlength="12"><input id="roomInp" placeholder="Otaq kodu..." value="telman1"><div class="emojiRow" id="emojiRow"><span class="sel">😀</span><span>😎</span><span>😍</span><span>👧</span><span>👦</span><span>🦁</span><span>🐱</span><span>👑</span></div><button onclick="join()">Masaya Gir ➜</button></div></div>
 <script type="module">
 import {joinRoom} from 'https://cdn.jsdelivr.net/npm/trystero@0.20.0/+esm';
 let me=null,players=[],sendAction=null,myEmoji="😀",myId=Math.random().toString(36).slice(2);
 document.querySelectorAll('#emojiRow span').forEach(s=>s.onclick=()=>{document.querySelectorAll('#emojiRow span').forEach(x=>x.classList.remove('sel'));s.classList.add('sel');myEmoji=s.textContent;});
-window.join=()=>{let n=document.getElementById('nameInp').value.trim()||"Qonaq";let rc=document.getElementById('roomInp').value.trim()||"telman1";me={id:myId,name:n,emoji:myEmoji};document.getElementById('join').style.display='none';document.getElementById('myNameShow').textContent=n;document.getElementById('myAv').textContent=myEmoji;document.getElementById('myIdShow').textContent=Math.floor(1000+Math.random()*9000);let room=joinRoom({appId:'putulka-telman-2026-v1'},rc);const [send,recv]=room.makeAction('act');sendAction=send;recv(d=>handle(d));room.onPeerJoin(()=>sendAction({type:'hello',p:me}));players=[me];render();addMsg("Sistem","Masaya xoş gəldin "+n+"! Otaq: "+rc);setTimeout(()=>sendAction({type:'hello',p:me}),1000);};
-function handle(d){if(!d)return;if(d.type==='hello'){if(!players.find(p=>p.id===d.p.id)){players.push(d.p);render();addMsg("Sistem",d.p.name+" masaya oturdu 🎉");}sendAction({type:'hello',p:me});}if(d.type==='chat')addMsg(d.name,d.text);if(d.type==='gift')addMsg(d.name,"hədiyyə: "+d.g+" 🎁");if(d.type==='spin')doSpinVisual(d.deg,d.targetName);if(d.type==='kiss')addMsg(d.name,"💋 Öpdü! 😘");if(d.type==='decline')addMsg(d.name,"İmtina etdi 🙈");}
-function render(){let t=document.getElementById('table');document.querySelectorAll('.seat').forEach(e=>e.remove());players.forEach((p,i)=>{let a=(i/players.length)*Math.PI*2-Math.PI/2;let x=50+38*Math.cos(a),y=50+38*Math.sin(a);let d=document.createElement('div');d.className='seat'+(p.id===myId?' me':'');d.style.left=x+'%';d.style.top=y+'%';d.innerHTML=p.emoji+'<i>'+p.name+'</i>';t.appendChild(d);});document.getElementById('count').textContent=players.length;}
-let spinning=false;window.spin=()=>{if(spinning)return;if(players.length<2){alert("Dostların qoşulmasını gözlə!");return;}let target=players[Math.floor(Math.random()*players.length)];let deg=360*4+Math.random()*360;sendAction({type:'spin',deg,targetName:target.name});doSpinVisual(deg,target.name);};
-function doSpinVisual(deg,targetName){spinning=true;document.getElementById('centerTxt').textContent="Fırlanır...";let b=document.getElementById('bottle');b.style.transform=`translate(-50%,-50%) rotate(${deg}deg)`;setTimeout(()=>{spinning=false;document.getElementById('centerTxt').textContent="Butulka "+targetName+"-ə düşdü!";showPop("Butulka "+targetName+"-ə düşdü!",targetName===me.name?"Sənə düşdü!":"Ona öpücük göndər?");},2600);}
-function showPop(t,txt){document.getElementById('popTitle').textContent=t;document.getElementById('popText').textContent=txt;document.getElementById('popup').style.display='flex';}
-window.accept=()=>{document.getElementById('popup').style.display='none';sendAction({type:'kiss',name:me.name});addMsg(me.name,"💋 Öpdü! 😘");};
-window.decline=()=>{document.getElementById('popup').style.display='none';sendAction({type:'decline',name:me.name});addMsg(me.name,"İmtina etdi 🙈");};
-window.send=()=>{let v=document.getElementById('inp').value.trim();if(!v)return;addMsg(me.name,v);sendAction({type:'chat',name:me.name,text:v});document.getElementById('inp').value='';};
-window.gift=(g)=>{addMsg(me.name,"hədiyyə: "+g+" 🎁");sendAction({type:'gift',name:me.name,g});};
-function addMsg(n,m){let d=document.createElement('div');d.className='msg';d.innerHTML='<b>'+n+':</b> '+m;document.getElementById('msgs').appendChild(d);document.getElementById('msgs').scrollTop=9999;}
+window.join=()=>{let n=document.getElementById('nameInp').value.trim()||"Qonaq";let rc=document.getElementById('roomInp').value.trim()||"telman1";me={id:myId,name:n,emoji:myEmoji};document.getElementById('join').style.display='none';let room=joinRoom({appId:'putulka-telman-2026-v1'},rc);const [send,recv]=room.makeAction('act');sendAction=send;recv(d=>handle(d));room.onPeerJoin(()=>sendAction({type:'hello',p:me}));players=[me];render();setTimeout(()=>sendAction({type:'hello',p:me}),1000);};
+function handle(d){if(!d)return;if(d.type==='hello'){if(!players.find(p=>p.id===d.p.id)){players.push(d.p);render();}sendAction({type:'hello',p:me});}if(d.type==='chat')document.getElementById('lastMsg').textContent=d.name+": "+d.text;if(d.type==='spin')doSpin(d.deg,d.targetName);if(d.type==='kiss')document.getElementById('lastMsg').textContent=d.name+" 💋 Öpdü!";if(d.type==='music')playYTLink(d.link);}
+function render(){document.querySelectorAll('.dynSeat').forEach(e=>e.remove());let area=document.getElementById('tableArea');players.forEach((p,i)=>{if(i===0)return;let d=document.createElement('div');d.className='seat dynSeat';d.style.left=(10+i*18)+'%';d.style.top=(10+i*8)+'%';d.innerHTML='<div style="font-size:40px;text-align:center;padding-top:8px">'+p.emoji+'</div><div class="nm">'+p.name+'</div>';area.appendChild(d);});}
+let spinning=false;window.spin=()=>{if(spinning)return;if(players.length<2){alert("Dostların qoşulmasını gözlə!");return;}let t=players[Math.floor(Math.random()*players.length)];let deg=360*4+Math.random()*360;sendAction({type:'spin',deg,targetName:t.name});doSpin(deg,t.name);};
+function doSpin(deg,tn){spinning=true;document.getElementById('waitTxt').textContent="Fırlanır...";document.getElementById('bottle').style.transform=`translate(-50%,-50%) rotate(${deg}deg)`;setTimeout(()=>{spinning=false;document.getElementById('waitTxt').textContent="Butulka "+tn+"-ə düşdü!";document.getElementById('popTitle').textContent="Butulka "+tn+"-ə düşdü!";document.getElementById('popText').textContent=tn===me.name?"Sənə düşdü!":"Ona öpücük göndər?";document.getElementById('popup').style.display='flex';},2600);}
+window.accept=()=>{document.getElementById('popup').style.display='none';sendAction({type:'kiss',name:me.name});};
+window.decline=()=>{document.getElementById('popup').style.display='none';};
+window.send=()=>{let v=document.getElementById('inp').value.trim();if(!v)return;document.getElementById('lastMsg').textContent=me.name+": "+v;sendAction({type:'chat',name:me.name,text:v});document.getElementById('inp').value='';};
+window.sayHi=()=>{let t="Hər kəsə salam 👋";document.getElementById('lastMsg').textContent=t;sendAction({type:'chat',name:me.name,text:t});};
+window.playYT=()=>{let l=document.getElementById('ytLink').value.trim();if(!l)return;playYTLink(l);sendAction({type:'music',link:l});};
+function playYTLink(l){let id="";try{let u=new URL(l);id=u.searchParams.get('v')||u.pathname.split('/').pop();}catch(e){id=l;}document.getElementById('ytBox').innerHTML=`<iframe width="100%" height="120" src="https://www.youtube.com/embed/${id}?autoplay=1" frameborder="0" allow="autoplay" style="border-radius:12px"></iframe>`;}
+window.toggleMusic=()=>{let a=document.getElementById('audio');if(a.paused)a.play();else a.pause();};
+document.getElementById('fileMusic').addEventListener('change',e=>{let f=e.target.files[0];if(!f)return;let a=document.getElementById('audio');a.src=URL.createObjectURL(f);a.play();});
 document.getElementById('inp').addEventListener('keydown',e=>{if(e.key==='Enter')send()});
-</script></body></html>
