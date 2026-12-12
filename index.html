@@ -3,10 +3,10 @@
 <script src="https://www.gstatic.com/firebasejs/10.7.0/firebase-database-compat.js"></script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}body{font-family:Arial;background:#fff}
-.topbar{height:52px;background:#e8a04a;display:flex;align-items:center;gap:5px;padding:0 5px;position:relative;z-index:20}
-.topbar .num{color:#fff;font-weight:900;font-size:15px}
+.topbar{height:52px;background:#e8a04a;display:flex;align-items:center;gap:5px;padding:0 5px}
+.topbar .num{color:#fff;font-weight:900}
 .pill{background:#fff;border-radius:20px;padding:2px 7px;font-size:11px;font-weight:bold;text-align:center;min-width:46px}
-.icobtn{width:34px;height:34px;background:#fff3;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:17px;color:#fff;cursor:pointer;flex-shrink:0}
+.icobtn{width:34px;height:34px;background:#fff3;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:17px;color:#fff;cursor:pointer}
 .table{position:relative;height:62vh;background:#e2a355;background-image:repeating-linear-gradient(90deg,#e8ab5e 0,#e0a052 80px,#d99a4d 160px,#eab267 240px);overflow:hidden}
 .seat{position:absolute;width:68px;height:68px;border-radius:8px;overflow:hidden;box-shadow:0 4px 10px #0005;background:#333;cursor:pointer;border:3px solid transparent}
 .seat.me{border-color:#ffd700}.seat img{width:100%;height:100%;object-fit:cover}.seat span{position:absolute;bottom:0;left:0;right:0;background:#000a;color:#fff;font-size:10px;text-align:center}
@@ -31,7 +31,7 @@
 <div class="menu" id="giftMenu"><div class="box"><h3>🎁 Hədiyyə</h3><button onclick="sendGift('🧸 Ayı')">🧸 Ayı</button><button onclick="sendGift('🌹 Gül')">🌹 Gül</button><button onclick="sendGift('💋 Öpüş')">💋 Öpüş</button><button onclick="sendGift('👑 Tac')">👑 Tac</button><button class="grey" onclick="closeAll()">Bağla</button></div></div>
 <div class="menu" id="wheelMenu"><div class="box" style="text-align:center"><h3>🎡 Çarx</h3><div style="font-size:80px" id="wheel">🎁</div><button class="green" onclick="spinWheel()">Fırlat</button><button class="grey" onclick="closeAll()">Bağla</button></div></div>
 <script>
-const firebaseConfig={apiKey:"AIzaSyBWEeThECk0-71Rg3L6mr5ZXuKh1cVwtL8",authDomain:"putulka.firebaseapp.com",projectId:"putulka",storageBucket:"putulka.firebasestorage.app",messagingSenderId:"845639159052",appId:"1:845639159052:web:59ce1773a0e31d918c0d29",measurementId:"G-6FPBGX8LBE",databaseURL:"https://putulka-default-rtdb.firebaseio.com"};
+const firebaseConfig={apiKey:"AIzaSyBWEeThECk0-71Rg3L6mr5ZXuKh1cVwtL8",authDomain:"putulka.firebaseapp.com",projectId:"putulka",storageBucket:"putulka.firebasestorage.app",messagingSenderId:"845639159052",appId:"1:845639159052:web:59ce1773a0e31d918c0d29",measurementId:"G-6FPBGX8LBE",databaseURL:"https://putulka-default-rtdb.europe-west1.firebasedatabase.app"};
 firebase.initializeApp(firebaseConfig);
 const db=firebase.database();
 const room=db.ref('masa_3n6b');
@@ -55,3 +55,4 @@ function openMenu(id){closeAll();document.getElementById(id).style.display='flex
 function closeAll(){document.querySelectorAll('.menu').forEach(m=>m.style.display='none');}
 function adminLogin(){var p=prompt('Admin şifrəsi:');if(p==='1234'){alert('👑 Xoş gəldin Admin Telman!');}else{alert('Yanlış!');}}
 document.getElementById('inp').addEventListener('keydown',function(e){if(e.key==='Enter')doSend()});
+renderSeats();
