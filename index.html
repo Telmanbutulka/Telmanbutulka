@@ -1,2 +1,28 @@
-!DOCTYPE html>
-<html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>TelmanButulka</title><style>body{background:#8a5a2b;color:white;text-align:center;font-family:sans-serif}header{background:#5a3a1a;padding:12px;font-size:22px}#masa{width:280px;height:280px;background:#e8b96f;border-radius:50%;margin:15px auto;position:relative;border:6px solid #fff}.oyuncu{width:48px;height:48px;background:white;border-radius:50%;position:absolute;display:flex;align-items:center;justify-content:center;font-size:20px}#shushe{font-size:55px;position:absolute;top:110px;left:115px;transition:transform 2s}button{padding:12px 20px;font-size:17px;background:orange;border:none;border-radius:10px;margin:5px}#chat{background:white;color:black;height:100px;overflow:auto;margin:10px;padding:10px;text-align:left;border-radius:10px}input{padding:10px;width:60%}</style></head><body><header>🍾 TelmanButulka</header><p>❤️ Ürək: <span id="urek">543</span> | 💎 57 | 👤 <span id="adim">Telman</span></p><div id="masa"><div class="oyuncu" style="top:5px;left:115px">👦</div><div class="oyuncu" style="top:40px;right:15px">👧</div><div class="oyuncu" style="top:115px;right:-5px">🧑</div><div class="oyuncu" style="bottom:15px;right:20px">👩</div><div class="oyuncu" style="bottom:0;left:115px">👦</div><div class="oyuncu" style="bottom:15px;left:20px">👧</div><div id="shushe">🍾</div></div><h2 id="netice">Şüşəni fırlat!</h2><button onclick="firlat()">🎡 FIRLAT</button><button onclick="opush()">💋 Öpüş - 5 ❤️</button><div id="chat"><b>Çat:</b><br>Vecas: Salam hamıya!</div><input id="mesaj" placeholder="Mesaj yaz..."><button onclick="gonder()">Göndər</button><p>Mağaza: 🌹 Gül 10 ❤️ | 🚗 Maşın 500 ❤️ | 👑 Tac 1000 ❤️</p><script>let d=0,u=543;function firlat(){d+=360+Math.floor(Math.random()*360);document.getElementById('shushe').style.transform='rotate('+d+'deg)';document.getElementById('netice').innerHTML='Fırlanır...';setTimeout(()=>{document.getElementById('netice').innerHTML='Şüşə dayandı! Sən seçildin!'},2000)}function opush(){u-=5;document.getElementById('urek').innerHTML=u;document.getElementById('chat').innerHTML+='<br>Telman: 💋 Öpüş göndərdi'}function gonder(){let m=document.getElementById('mesaj').value;if(m){document.getElementById('chat').innerHTML+='<br>Telman: '+m;document.getElementById('mesaj').value=''}}let ad=prompt('Adın nədir?');if(ad)document.getElementById('adim').innerHTML=ad;</script></body></html>
+<!DOCTYPE html>
+<html lang="az">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Putulka - Spin The Bottle</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:Arial}
+body{background:#1a0f2e;color:white}
+.top{background:#2a1a4a;padding:10px;display:flex;justify-content:space-between;align-items:center}
+.top b{color:#ffcc00}
+.table-wrap{position:relative;width:100%;max-width:420px;height:430px;margin:10px auto;background:#c68a3d;border-radius:50%;border:10px solid #8a4d12;box-shadow:0 10px 30px #000;overflow:hidden}
+.player{position:absolute;width:58px;text-align:center}
+.player .ava{width:52px;height:52px;border-radius:50%;border:3px solid white;font-size:30px;display:flex;align-items:center;justify-content:center;background:#fff}
+.player span{font-size:11px;background:#0008;padding:2px 5px;border-radius:10px}
+.player.active .ava{border-color:#ff0055;box-shadow:0 0 15px #ff0055;transform:scale(1.2)}
+#bottle{position:absolute;left:50%;top:50%;width:80px;height:80px;margin:-40px 0 0 -40px;font-size:65px;text-align:center;z-index:5;transition:transform 3s cubic-bezier(.2,.8,.2,1)}
+#centerTxt{position:absolute;left:50%;top:32%;transform:translateX(-50%);background:#000a;padding:5px 10px;border-radius:10px;font-size:13px;z-index:6;text-align:center}
+#spinBtn{display:block;margin:5px auto;background:#ffcc00;color:#000;border:0;padding:14px 40px;border-radius:30px;font-weight:bold;font-size:18px}
+.heart{position:absolute;font-size:26px;animation:fly 1s forwards;z-index:10;pointer-events:none}
+@keyframes fly{to{transform:translateY(-100px) scale(1.5);opacity:0}}
+.popup{position:fixed;left:0;top:0;width:100%;height:100%;background:#000c;display:none;align-items:center;justify-content:center;z-index:99}
+.pop{background:white;color:#000;padding:20px;border-radius:20px;text-align:center;width:85%;max-width:320px}
+.pop button{padding:12px 20px;border:0;border-radius:20px;font-weight:bold;margin:5px}
+.chat{background:white;color:#000;margin:10px;border-radius:15px;padding:10px}
+#msgs{height:140px;overflow:auto}
+.msg{padding:6px 8px;background:#eee;border-radius:10px;margin:5px 0;font-size:14px}
+.row{display:flex;gap:
