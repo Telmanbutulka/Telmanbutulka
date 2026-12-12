@@ -1,66 +1,34 @@
 <!DOCTYPE html><html lang="az"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><title>putulka.com/game</title><style>
-*{box-sizing:border-box}body{margin:0;font-family:Arial;background:#000;overflow-x:hidden}
-.topbar{height:54px;background:linear-gradient(#6b3a12,#4a2508);display:flex;align-items:center;gap:6px;padding:0 6px;position:relative;z-index:10}
+*{box-sizing:border-box}body{margin:0;font-family:Arial;background:#000}
+.topbar{height:54px;background:linear-gradient(#6b3a12,#4a2508);display:flex;align-items:center;gap:6px;padding:0 6px}
 .heart{font-size:28px}.hnum{color:#fff;font-weight:900;font-size:16px}
-.pill{background:#fff;border-radius:20px;padding:3px 8px;font-size:11px;font-weight:bold;color:#333;text-align:center;line-height:1.1;min-width:52px}
-.pill small{display:block;font-size:9px;color:#888}
-.topbtn{width:36px;height:36px;background:#ffffff22;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:18px;color:#fff;border:1px solid #ffffff44;flex-shrink:0}
-.topbtn.orange{background:#f59e0b}
+.pill{background:#fff;border-radius:20px;padding:3px 8px;font-size:11px;font-weight:bold;color:#333;text-align:center;min-width:52px}.pill small{display:block;font-size:9px;color:#888}
+.topbtn{width:36px;height:36px;background:#ffffff22;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:18px;color:#fff;flex-shrink:0}.topbtn.orange{background:#f59e0b}
 .tableArea{position:relative;height:58vh;background:linear-gradient(#d89a4e,#c67f2e,#a35f18);overflow:hidden}
-#bottle{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:5;text-align:center;transition:transform 2.5s cubic-bezier(.1,.8,.2,1)}
-#bottle .b{font-size:105px;display:block}
-#bottle .vipTag{background:#000;color:#ffd700;padding:2px 8px;border-radius:8px;font-weight:900;font-size:13px;display:inline-block;border:1px solid #ffd700}
+#bottle{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:5;text-align:center;transition:transform 2.5s}
+#bottle .b{font-size:105px;display:block}#bottle .vipTag{background:#000;color:#ffd700;padding:2px 8px;border-radius:8px;font-weight:900;font-size:13px;border:1px solid #ffd700}
 .waitTxt{position:absolute;left:50%;top:50%;transform:translate(-50%,-70%);z-index:6;color:#fff;font-weight:bold;font-size:19px;text-align:center;text-shadow:0 2px 6px #000;width:90%}
-.seat{position:absolute;width:72px;height:72px;border-radius:10px;overflow:hidden;border:3px solid #fff;box-shadow:0 4px 10px #0008;z-index:4;background:#333;display:flex;align-items:center;justify-content:center;font-size:40px}
-.seat .nm{position:absolute;bottom:0;left:0;right:0;background:#000a;color:#fff;font-size:10px;text-align:center;padding:2px}
-.bottom{background:linear-gradient(#dbeafe,#e0f2fe);min-height:340px;position:relative;display:flex;flex-direction:column;padding-bottom:10px}
-.musicSide{position:absolute;right:8px;top:8px;display:flex;flex-direction:column;gap:8px;z-index:5}
-.musicSide button{width:56px;height:56px;border-radius:50%;border:0;background:#fff;font-size:26px;box-shadow:0 2px 8px #0003}
-.hiBtn{margin:70px auto 10px;background:#374151;color:#fff;padding:10px 20px;border-radius:12px;font-size:17px;border:0;white-space:nowrap}
-.msgRow{margin:0 8px 8px;display:flex;gap:8px;align-items:flex-start}
-.msgRow .av{width:52px;height:52px;border-radius:8px;overflow:hidden;border:2px solid #fff;background:#f59e0b;display:flex;align-items:center;justify-content:center;font-size:30px;flex-shrink:0}
-.bubble{background:#fff;border-radius:12px;padding:8px 10px;max-width:250px;font-size:14px;color:#333}
-.chatBar{background:#fff;display:flex;align-items:center;gap:8px;padding:8px;border-top:1px solid #eee;margin:8px;border-radius:12px}
-.chatBar input{flex:1;border:0;outline:none;font-size:17px;padding:10px 4px}
-.chatBar .send{width:46px;height:46px;border-radius:50%;background:#f59e0b;color:#fff;border:0;font-size:22px}
+.seat{position:absolute;width:72px;height:72px;border-radius:10px;border:3px solid #fff;background:#333;display:flex;align-items:center;justify-content:center;font-size:40px}.seat .nm{position:absolute;bottom:0;left:0;right:0;background:#000a;color:#fff;font-size:10px;text-align:center;padding:2px}
+.bottom{background:linear-gradient(#dbeafe,#e0f2fe);min-height:340px;position:relative;display:flex;flex-direction:column}
+.musicSide{position:absolute;right:8px;top:8px;display:flex;flex-direction:column;gap:8px}.musicSide button{width:56px;height:56px;border-radius:50%;border:0;background:#fff;font-size:26px}
+.hiBtn{margin:70px auto 10px;background:#374151;color:#fff;padding:10px 20px;border-radius:12px;font-size:17px;border:0}
+.msgRow{margin:0 8px 8px;display:flex;gap:8px}.msgRow .av{width:52px;height:52px;border-radius:8px;background:#f59e0b;display:flex;align-items:center;justify-content:center;font-size:30px}
+.bubble{background:#fff;border-radius:12px;padding:8px 10px;max-width:250px;font-size:14px}
+.chatBar{background:#fff;display:flex;gap:8px;padding:8px;margin:8px;border-radius:12px}.chatBar input{flex:1;border:0;outline:none;font-size:17px}.chatBar .send{width:46px;height:46px;border-radius:50%;background:#f59e0b;color:#fff;border:0;font-size:22px}
 #spinBtn{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);background:#ff2d55;color:#fff;border:0;padding:12px 26px;border-radius:30px;font-weight:bold;font-size:17px;z-index:10}
-#popup{position:fixed;inset:0;background:#000a;display:none;align-items:center;justify-content:center;z-index:99}
-.pop{background:#fff;color:#222;width:86%;max-width:340px;border-radius:20px;padding:18px;text-align:center}
-.pop button{border:0;padding:12px;border-radius:12px;font-weight:bold;margin:4px;width:45%;font-size:16px}
-.ok{background:#22c55e;color:#fff}.no{background:#eee}
-#join{position:fixed;inset:0;background:#1a0f05;display:flex;align-items:center;justify-content:center;z-index:100}
-.jbox{background:#fff;color:#222;width:88%;max-width:340px;border-radius:20px;padding:20px;text-align:center}
-.jbox input{width:100%;padding:12px;margin:8px 0;border:1px solid #ddd;border-radius:12px;font-size:16px}
-.jbox button{width:100%;padding:13px;background:#f59e0b;color:#fff;border:0;border-radius:12px;font-size:18px;font-weight:bold}
-.emojiRow{display:flex;justify-content:center;gap:6px;font-size:26px;flex-wrap:wrap}.emojiRow span{cursor:pointer;border:2px solid transparent;padding:4px;border-radius:10px}.emojiRow span.sel{border-color:#f59e0b;background:#fff7ed}
+#popup{position:fixed;inset:0;background:#000a;display:none;align-items:center;justify-content:center;z-index:99}.pop{background:#fff;width:86%;max-width:340px;border-radius:20px;padding:18px;text-align:center}.pop button{border:0;padding:12px;border-radius:12px;font-weight:bold;margin:4px;width:45%}.ok{background:#22c55e;color:#fff}.no{background:#eee}
 </style></head><body>
 <div class="topbar"><span class="heart">❤️</span><span class="hnum">2650</span><span class="pill">⭐<br><small>11 gün</small></span><span class="topbtn">🎡</span><span class="pill">#4<br><small>6 saat</small></span><span class="topbtn">☰</span><span class="topbtn">⚙️</span><span class="topbtn">↩️</span><span class="pill">Masa<br><small>👥</small></span><span class="topbtn orange">🔄</span></div>
-<div class="tableArea" id="tableArea">
-<div class="waitTxt" id="waitTxt">Oyuna başlamaq üçün<br>qızları gözləyirik</div>
-<div id="bottle"><span class="b">🍾</span><span class="vipTag">VIP</span></div>
-<div class="seat" style="right:12px;bottom:28px"><span>🚗</span><div class="nm" id="mySeatName">Sən</div></div>
-<button id="spinBtn" onclick="spin()">🎡 FIRLAT</button>
-</div>
-<div class="bottom">
-<div class="musicSide"><button onclick="document.getElementById('fileMusic').click()">🎵</button><button onclick="toggleMusic()">▶️</button></div>
-<button class="hiBtn" onclick="sayHi()">Hər kəslə salamlaşın</button>
-<div class="msgRow"><div class="av" id="myAv2">😀</div><div class="bubble"><b>👑 ⭐ 2</b> <span id="lastMsg">Salam 👋</span><div style="font-size:11px;color:#999">Tərcüməni göstər</div></div></div>
-<div style="padding:8px"><input type="file" id="fileMusic" accept="audio/*" style="display:none"><input id="ytLink" placeholder="YouTube linki yapışdır..." style="width:100%;padding:10px;border-radius:20px;border:1px solid #ddd"><button onclick="playYT()" style="width:100%;margin-top:6px;padding:10px;background:#f59e0b;color:#fff;border:0;border-radius:20px;font-weight:bold">▶️ Mahnını Qoş</button><audio id="audio" controls style="width:100%;margin-top:8px"></audio><div id="ytBox"></div></div>
-<div class="chatBar"><input id="inp" placeholder="Mesajı bura yaz"><span style="font-size:28px">😊</span><button class="send" onclick="send()">➤</button></div>
-</div>
-<div id="popup"><div class="pop"><div style="font-size:50px">💋</div><h2 id="popTitle">Butulka düşdü!</h2><p id="popText"></p><button class="ok" onclick="accept()">😘 Öp</button><button class="no" onclick="decline()">İmtina</button></div></div>
-<div id="join"><div class="jbox"><h2>🍾 PUTULKA</h2><p>Adını yaz, otaq kodu yaz</p><input id="nameInp" placeholder="Adın..." value="Telman"><input id="roomInp" placeholder="Otaq kodu..." value="telman1"><div class="emojiRow" id="emojiRow"><span class="sel">😀</span><span>😎</span><span>😍</span><span>👧</span><span>👦</span><span>🦁</span><span>🐱</span><span>👑</span></div><button onclick="join()">Masaya Gir ➜</button></div></div>
+<div class="tableArea"><div class="waitTxt" id="waitTxt">Oyuna başlamaq üçün<br>qızları gözləyirik</div><div id="bottle"><span class="b">🍾</span><span class="vipTag">VIP</span></div><div class="seat" style="right:12px;bottom:28px"><span>🚗</span><div class="nm">Telman</div></div><button id="spinBtn" onclick="doSpin()">🎡 FIRLAT</button></div>
+<div class="bottom"><div class="musicSide"><button onclick="document.getElementById('fileMusic').click()">🎵</button><button onclick="toggleMusic()">▶️</button></div><button class="hiBtn" onclick="sayHi()">Hər kəslə salamlaşın</button><div class="msgRow"><div class="av">😀</div><div class="bubble"><b>👑 ⭐ 2</b> <span id="lastMsg">Salam 👋 Xoş gəldin Telman!</span></div></div><div style="padding:8px"><input type="file" id="fileMusic" accept="audio/*" style="display:none"><input id="ytLink" placeholder="YouTube linki yapışdır..." style="width:100%;padding:10px;border-radius:20px;border:1px solid #ddd"><button onclick="playYT()" style="width:100%;margin-top:6px;padding:10px;background:#f59e0b;color:#fff;border:0;border-radius:20px;font-weight:bold">▶️ Mahnını Qoş</button><audio id="audio" controls style="width:100%;margin-top:8px"></audio><div id="ytBox"></div></div><div class="chatBar"><input id="inp" placeholder="Mesajı bura yaz"><span style="font-size:28px">😊</span><button class="send" onclick="doSend()">➤</button></div></div>
+<div id="popup"><div class="pop"><div style="font-size:50px">💋</div><h2 id="popTitle">Butulka düşdü!</h2><p id="popText"></p><button class="ok" onclick="doAccept()">😘 Öp</button><button class="no" onclick="doDecline()">İmtina</button></div></div>
 <script>
-var myName="Telman", myEmoji="😀";
-var spans=document.querySelectorAll('#emojiRow span');
-spans.forEach(function(s){s.onclick=function(){spans.forEach(function(x){x.classList.remove('sel')});s.classList.add('sel');myEmoji=s.textContent;}});
-function join(){var n=document.getElementById('nameInp').value.trim()||"Telman";myName=n;document.getElementById('join').style.display='none';document.getElementById('mySeatName').textContent=n;document.getElementById('myAv2').textContent=myEmoji;document.getElementById('lastMsg').textContent=n+" masaya oturdu 🎉";document.getElementById('waitTxt').innerHTML="Xoş gəldin "+n+"!<br>FIRLAT-a bas";}
-function spin(){var b=document.getElementById('bottle');var deg=360*4+Math.random()*360;b.style.transform='translate(-50%,-50%) rotate('+deg+'deg)';document.getElementById('waitTxt').textContent="Fırlanır...";setTimeout(function(){document.getElementById('waitTxt').textContent="Butulka "+myName+"-ə düşdü!";document.getElementById('popTitle').textContent="Butulka sənə düşdü!";document.getElementById('popText').textContent="Öpürsən?";document.getElementById('popup').style.display='flex';},2600);}
-function accept(){document.getElementById('popup').style.display='none';document.getElementById('lastMsg').textContent="💋 Öpdü! 😘";}
-function decline(){document.getElementById('popup').style.display='none';document.getElementById('lastMsg').textContent="İmtina etdi 🙈";}
-function send(){var v=document.getElementById('inp').value.trim();if(!v)return;document.getElementById('lastMsg').textContent=myName+": "+v;document.getElementById('inp').value='';}
+function doSpin(){var b=document.getElementById('bottle');var deg=360*4+Math.random()*360;b.style.transform='translate(-50%,-50%) rotate('+deg+'deg)';document.getElementById('waitTxt').textContent="Fırlanır...";setTimeout(function(){document.getElementById('waitTxt').textContent="Butulka sənə düşdü!";document.getElementById('popTitle').textContent="Butulka sənə düşdü!";document.getElementById('popText').textContent="Öpürsən?";document.getElementById('popup').style.display='flex';},2600);}
+function doAccept(){document.getElementById('popup').style.display='none';document.getElementById('lastMsg').textContent="💋 Öpdü! 😘";}
+function doDecline(){document.getElementById('popup').style.display='none';document.getElementById('lastMsg').textContent="İmtina etdi 🙈";}
+function doSend(){var v=document.getElementById('inp').value.trim();if(!v)return;document.getElementById('lastMsg').textContent="Telman: "+v;document.getElementById('inp').value='';}
 function sayHi(){document.getElementById('lastMsg').textContent="Hər kəsə salam 👋";}
-function playYT(){var l=document.getElementById('ytLink').value.trim();if(!l)return;var id="";try{var u=new URL(l);id=u.searchParams.get('v')||u.pathname.split('/').pop();}catch(e){id=l;}document.getElementById('ytBox').innerHTML='<iframe width="100%" height="120" src="https://www.youtube.com/embed/'+id+'?autoplay=1" frameborder="0" allow="autoplay" style="border-radius:12px"></iframe>';}
+function playYT(){var l=document.getElementById('ytLink').value.trim();if(!l)return;var id="";try{var u=new URL(l);id=u.searchParams.get('v')||u.pathname.split('/').pop();}catch(e){id=l;}document.getElementById('ytBox').innerHTML='<iframe width="100%" height="120" src="https://www.youtube.com/embed/'+id+'?autoplay=1" frameborder="0" allow="autoplay"></iframe>';}
 function toggleMusic(){var a=document.getElementById('audio');if(a.paused)a.play();else a.pause();}
 document.getElementById('fileMusic').addEventListener('change',function(e){var f=e.target.files[0];if(!f)return;var a=document.getElementById('audio');a.src=URL.createObjectURL(f);a.play();});
-document.getElementById('inp').addEventListener('keydown',function(e){if(e.key==='Enter')send()});
+document.getElementById('inp').addEventListener('keydown',function(e){if(e.key==='Enter')doSend()});
