@@ -1,1 +1,37 @@
-!DOCTYPE html><html lang="az"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PUTULKA</title><style>*{box-sizing:border-box;margin:0;font-family:Arial}body{background:#1a0f2e;color:#fff}.top{background:#2a1a4a;padding:10px;display:flex;justify-content:space-between}.t{position:relative;width:95%;max-width:400px;height:400px;margin:10px auto;background:#c68a3d;border-radius:50%;border:10px solid #8a4d12}.p{position:absolute;width:55px;text-align:center}.a{width:50px;height:50px;border-radius:50%;background:#fff;font-size:28px;display:flex;align-items:center;justify-content:center;border:3px solid #fff}.p span{font-size:11px;background:#0008;padding:2px 5px;border-radius:10px}.p.on .a{border-color:#ff0055;transform:scale(1.2)}#b{position:absolute;left:50%;top:50%;font-size:60px;margin:-35px;transition:3s}#c{position:absolute;left:50%;top:30%;transform:translateX(-50%);background:#000a;padding:5px 10px;border-radius:10px;font-size:13px;z-index:5}button{border:0;border-radius:20px;padding:12px 18px;font-weight:700}#s{display:block;margin:5px auto;background:#ffcc00;font-size:18px;padding:14px 40px}.chat{background:#fff;color:#000;margin:10px;border-radius:15px;padding:10px}#m{height:120px;overflow:auto}.msg{background:#eee;padding:6px;border-radius:10px;margin:5px 0;font-size:14px}.row{display:flex;gap:5px}.row input{flex:1;padding:10
+<!DOCTYPE html>
+<html lang="az">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PUTULKA</title>
+<style>
+body{background:#1a0f2e;color:#fff;font-family:Arial;margin:0}
+.top{background:#2a1a4a;padding:10px;display:flex;justify-content:space-between}
+.t{position:relative;width:95%;max-width:400px;height:400px;margin:10px auto;background:#c68a3d;border-radius:50%;border:10px solid #8a4d12}
+.p{position:absolute;width:55px;text-align:center}
+.a{width:50px;height:50px;border-radius:50%;background:#fff;font-size:28px;display:flex;align-items:center;justify-content:center;border:3px solid #fff}
+.p span{font-size:11px;background:#0008;padding:2px 5px;border-radius:10px}
+.p.on .a{border-color:#ff0055;transform:scale(1.2)}
+#b{position:absolute;left:50%;top:50%;font-size:60px;margin:-35px;transition:3s}
+#c{position:absolute;left:50%;top:30%;transform:translateX(-50%);background:#000a;padding:5px 10px;border-radius:10px;font-size:13px;z-index:5}
+button{border:0;border-radius:20px;padding:12px 18px;font-weight:700}
+#s{display:block;margin:5px auto;background:#ffcc00;font-size:18px;padding:14px 40px}
+.chat{background:#fff;color:#000;margin:10px;border-radius:15px;padding<body>
+<div class="top"><b>❤️ 543</b><b>PUTULKA</b><b>⭐ 1689</b></div>
+<div class="t" id="t"><div id="c">Növbəti fırlatma səni gözləyir</div><div id="b">🍾</div></div>
+<button id="s" onclick="spin()">🎲 FIRLAT</button>
+<div class="chat"><b>💬 Masa Çatı</b><div id="m"><div class="msg"><b>Aysel:</b> Salam hamıya 😍</div></div>
+<div style="display:flex;gap:6px;padding:6px 0"><button onclick="gift('🌹')">🌹</button><button onclick="gift('💋')">💋</button><button onclick="gift('🧸')">🧸</button><button onclick="gift('🍫')">🍫</button><button onclick="gift('💎')">💎</button></div>
+<div class="row"><input id="i" placeholder="Mesaj yaz..."><button style="background:#ff0055;color:#fff" onclick="send()">Göndər</button></div></div>
+<div class="pop" id="pp"><div class="box"><h2>Butulka düşdü! 💘</h2><p id="pt" style="margin:10px 0"></p><div style="font-size:60px">💋</div><br><button style="background:#22cc66;color:#fff" onclick="cp(1)">💋 ÖP</button><button style="background:#f33;color:#fff" onclick="cp(0)">❌ İmtina</button></ div><script>
+let N=[["Telman","🧑"],["Aysel","👩"],["Nigar","👩"],["Elvin","🧑"],["Leyla","👧"],["Murad","👦"],["Sevda","👩"],["Ramil","🧑"],["Aydan","👩"],["Tural","👨"],["Gulnar","👩"],["Orxan","🧑"]];
+      let t=document.getElementById('t'),ang=0,sp=false;
+N.forEach((n,i)=>{let a=i/N.length*6.283-1.57,x=50+42*Math.cos(a),y=50+40*Math.sin(a),d=document.createElement('div');d.className='p';d.id='p'+i;d.style.left=(x-7)+'%';d.style.top=(y-7)+'%';d.innerHTML=`<div class="a">${n[1]}</div><span>${n[0]}</span>`;t.appendChild(d)});
+  
+  function cp(x){document.getElementById('pp').style.display='none';add('Telman',x?'💋 Öpdüm!':'İmtina etdim 😅')}function spin(){if(sp)return;sp=true;document.querySelectorAll('.p').forEach(p=>p.classList.remove('on'));document.getElementById('c').innerHTML='Fırlanır... 🌀';let tg=Math.floor(Math.random()*N.length);ang+=1440+(360-tg/N.length*360)+90;document.getElementById('b').style.transform=`rotate(${ang}deg)`;setTimeout(()=>{sp=false;document.getElementById('p'+tg).classList.add('on');document.getElementById('c').innerHTML='Düşdü: <b>'+N[tg][0]+'</b>';document.getElementById('pt').innerHTML='Butulka <b>'+N[tg][0]+'</b>-ə düşdü!';document.getElementById('pp').style.display='flex';add('Sistem','Butulka '+N[tg][0]+'-ə düşdü 💘')},3100)}to function cp(x){document.getElementById('pp').style.display='none';add('Telman',x?'💋 Öpdüm!':'İmtina etdim 😅')}
+function add(w,txt){let m=document.createElement('div');m.className='msg';m.innerHTML='<b>'+w+':</b> '+txt;document.getElementById('m').appendChild(m);document.getElementById('m').scrollTop=9999}
+function send(){let v=document.getElementById('i').value;if(!v)return;add('Telman',v);document.getElementById('i').value='';setTimeout(()=>add('Aysel','Hahaha 😂'),800)}
+function gift(g){add('Telman',g+' hədiyyə göndərdi 🎁')}
+</script>
+</body>
+</html>
