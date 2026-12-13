@@ -29,7 +29,7 @@
 <div class="menu" id="giftMenu"><div class="box"><h3>🎁 Hədiyyə</h3><button onclick="sendGift('🧸 Ayı')">🧸 Ayı</button><button onclick="sendGift('🌹 Gül')">🌹 Gül</button><button onclick="sendGift('💋 Öpüş')">💋 Öpüş</button><button onclick="sendGift('👑 Tac')">👑 Tac</button><button class="grey" onclick="closeAll()">Bağla</button></div></div>
 <div class="menu" id="wheelMenu"><div class="box" style="text-align:center"><h3>🎡 Çarx</h3><div style="font-size:80px" id="wheel">🎁</div><button class="green" onclick="spinWheel()">Fırlat</button><button class="grey" onclick="closeAll()">Bağla</button></div></div>
 <script>
-const firebaseConfig={apiKey:"AIzaSyBWEeThECk0-71Rg3L6mr5ZXuKh1cVwtL8",authDomain:"putulka.firebaseapp.com",projectId:"putulka",storageBucket:"putulka.firebasestorage.app",messagingSenderId:"845639159052",appId:"1:845639159052:web:59ce1773a0e31d918c0d29",measurementId:"G-6FPBGX8LBE",databaseURL:"https://putulka-default-rtdb.firebaseio.com"};
+const firebaseConfig={apiKey:"AIzaSyBWEeThECk0-71Rg3L6mr5ZXuKh1cVwtL8",authDomain:"putulka.firebaseapp.com",projectId:"putulka",storageBucket:"putulka.firebasestorage.app",messagingSenderId:"845639159052",appId:"1:845639159052:web:59ce1773a0e31d918c0d29",measurementId:"G-6FPBGX8LBE",databaseURL:"https://putulka-default-rtdb.europe-west1.firebasedatabase.app};
 firebase.initializeApp(firebaseConfig);
 const db=firebase.database();
 const room=db.ref('masa_3n6b');
