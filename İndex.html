@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Putulka - Giriş</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="box">
+  <h1>🎲 Putulka</h1>
+
+  <div id="registerBox">
+    <h2>Qeydiyyat</h2>
+    <input id="regName" placeholder="Adın - məs: telman1">
+    <input id="regEmail" type="email" placeholder="Email">
+    <input id="regPass" type="password" placeholder="Şifrə">
+    <button id="regBtn">Qeydiyyatdan keç</button>
+    <p>Artıq hesabın var? <a href="#" id="toLogin">Giriş</a></p>
+  </div>
+
+  <div id="loginBox" style="display:none">
+    <h2>Giriş</h2>
+    <input id="loginEmail" type="email" placeholder="Email">
+    <input id="loginPass" type="password" placeholder="Şifrə">
+    <button id="loginBtn">Giriş</button>
+    <p>Hesabın yoxdur? <a href="#" id="toRegister">Qeydiyyat</a></p>
+  </div>
+
+  <p id="msg"></p>
+</div>
+<script type="module" src="script.js"></script>
+</body>
+</html>
