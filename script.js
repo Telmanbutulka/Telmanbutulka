@@ -1,35 +1,8 @@
-import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-import { getFirestore, doc, setDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
-
-// BURANI FIREBASE-DƏN GÖTÜRƏCƏKSƏN - aşağıda deyirəm
-const firebaseConfig = {
-  apiKey: "BURAYA_APIKEY",
-  authDomain: "BURAYA_AUTHDOMAIN",
-  projectId: "BURAYA_PROJECTID",
-  appId: "BURAYA_APPID"
-};
-
-const app = initializeApp(firebaseConfig);
-const auth = getAuth(app);
-const db = getFirestore(app);
-
-const msg = document.getElementById('msg');
-document.getElementById('toLogin').onclick = (e)=>{ e.preventDefault(); registerBox.style.display='none'; loginBox.style.display='block'; };
-document.getElementById('toRegister').onclick = (e)=>{ e.preventDefault(); loginBox.style.display='none'; registerBox.style.display='block'; };
-
-document.getElementById('regBtn').onclick = async ()=>{
-  try{
-    const cred = await createUserWithEmailAndPassword(auth, regEmail.value, regPass.value);
-    await setDoc(doc(db,"users",cred.user.uid), { name: regName.value, email: regEmail.value, hearts: 6323, created: Date.now() });
-    msg.style.color='green'; msg.textContent='Qeydiyyat oldu! İndi giriş elə.';
-  }catch(e){ msg.textContent='Xəta: '+e.message; }
-};
-
-document.getElementById('loginBtn').onclick = async ()=>{
-  try{
-    await signInWithEmailAndPassword(auth, loginEmail.value, loginPass.value);
-    msg.style.color='green'; msg.textContent='Giriş oldu! Oyuna keçirsən...';
-    setTimeout(()=> location.href='game.html', 1000);
-  }catch(e){ msg.textContent='Xəta: '+e.message; }
-};
+let angle=0, myRoom="1234";
+function createRoom(){myRoom=Math.floor(1000+Math.random()*9000).toString();document.getElementById('roomInfo').innerText="Otaq: "+myRoom+" - Kodu dostuna göndər";addMsg("Sistem","Otaq yaradıldı: "+myRoom);}
+function joinRoom(){let c=document.getElementById('roomCode').value;if(!c){alert("Kodu yaz!");return;}myRoom=c;document.getElementById('roomInfo').innerText="Otağa qoşuldun: "+myRoom;addMsg("Sistem","Otağa qoşuldun: "+myRoom);}
+function spin(){let b=document.getElementById('bottle');angle+=1440+Math.floor(Math.random()*1440);b.style.transform="rotate("+angle+"deg)";document.getElementById('spinBtn').disabled=true;document.getElementById('center').innerText="Fırlanır...";setTimeout(()=>{let w=["Sən","Dostun"][Math.floor(Math.random()*2)];document.getElementById('center').innerText="Düşdü: "+w;document.getElementById('cardTitle').innerText=w+" seçildi!";document.getElementById('cardText').innerText="İndi Həqiqət ya Cəsarət seç!";addMsg("Sistem",w+" seçildi");document.getElementById('spinBtn').disabled=false;},2600);}
+function truth(){let q=truths[Math.floor(Math.random()*truths.length)];document.getElementById('cardTitle').innerText="HƏQİQƏT";document.getElementById('cardText').innerText=q;addMsg("Həqiqət",q);}
+function dare(){let q=dares[Math.floor(Math.random()*dares.length)];document.getElementById('cardTitle').innerText="CƏSARƏT";document.getElementById('cardText').innerText=q;addMsg("Cəsarət",q);}
+function sendMsg(){let i=document.getElementById('msgInput');if(!i.value)return;addMsg("Sən",i.value);i.value="";}
+function addMsg(who,text){let d=document.createElement('div');d.innerHTML="<b>"+who+":</b> "+text;document.getElementById('msgs').appendChild(d);document.getElementById('msgs').scrollTop=9999;}
