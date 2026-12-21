@@ -1,0 +1,2 @@
+let truths=["Səni ən çox utandıran hadisə nə olub?","Heç kimə demədiyin sirrin nədir?","Ən son kimi gizli sevmisən?","Telefonunda ən utancverici şəkil hansıdır?","Heç vaxt etiraf etmədiyin yalan nədir?","Kimi qısqanırsan?"];
+let dares=["10 dəfə oturub dur","Səsli mesajla mahnı oxu","Profil şəklini 1 saatlıq dəyiş","Ən son zəng etdiyin adama 'səni sevirəm' yaz","1 dəqiqə gözünü qırpma","Rəqs elə, video at"];
