@@ -3,32 +3,38 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Putulka - Giriş</title>
+<title>Putulka - Online 1v1</title>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<div class="box">
-  <h1>🎲 Putulka</h1>
-
-  <div id="registerBox">
-    <h2>Qeydiyyat</h2>
-    <input id="regName" placeholder="Adın - məs: telman1">
-    <input id="regEmail" type="email" placeholder="Email">
-    <input id="regPass" type="password" placeholder="Şifrə">
-    <button id="regBtn">Qeydiyyatdan keç</button>
-    <p>Artıq hesabın var? <a href="#" id="toLogin">Giriş</a></p>
-  </div>
-
-  <div id="loginBox" style="display:none">
-    <h2>Giriş</h2>
-    <input id="loginEmail" type="email" placeholder="Email">
-    <input id="loginPass" type="password" placeholder="Şifrə">
-    <button id="loginBtn">Giriş</button>
-    <p>Hesabın yoxdur? <a href="#" id="toRegister">Qeydiyyat</a></p>
-  </div>
-
-  <p id="msg"></p>
+<header>🍾 PUTULKA - ONLINE 1v1</header>
+<div id="room">
+<input id="roomCode" placeholder="Otaq kodu yaz">
+<button onclick="joinRoom()">Otağa Gir</button>
+<button onclick="createRoom()">Otaq Yarat</button>
+<div id="roomInfo">Otaq: Gözlənilir...</div>
 </div>
-<script type="module" src="script.js"></script>
+<div id="table">
+<div class="player p1">Sən</div>
+<div class="player p2">Dostun</div>
+<div class="player p3">👤</div>
+<div class="player p4">👤</div>
+<div id="bottle">🍾</div>
+</div>
+<div id="center">Növbə: Sən</div>
+<button id="spinBtn" onclick="spin()">FIRLAT</button>
+<div id="card">
+<b id="cardTitle">Hələ heç kim seçilmədi</b>
+<p id="cardText">Butulkanı fırlat, kimə düşsə o cavab verir.</p>
+<button onclick="truth()">HƏQİQƏT</button>
+<button onclick="dare()">CƏSARƏT</button>
+</div>
+<div id="chat">
+<div id="msgs"><div><b>Sistem:</b> Xoş gəldin!</div></div>
+<input id="msgInput" placeholder="Mesaj yaz...">
+<button onclick="sendMsg()">Göndər</button>
+</div>
+<script src="questions.js"></script>
+<script src="script.js"></script>
 </body>
 </html>
